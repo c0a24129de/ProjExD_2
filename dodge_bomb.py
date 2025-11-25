@@ -30,6 +30,11 @@ def check_bound(rct:pg.Rect) -> tuple[bool,bool]:
 
 
 def gameover(screen:pg.Surface) -> None:
+    """
+    引数:Surface
+    戻り値:なし
+    こうかとんと爆弾が衝突したら呼び出される
+    """
     bg_img = pg.Surface((1100,650))  # 黒い矩形を描画するための空のSurfaceを作る
     pg.draw.rect(bg_img,(0,0,0),(0,0,1100,650))  # 黒い矩形を描画する
     bg_img.set_alpha(180)  # Surfaceの透明度を設定する
@@ -45,8 +50,13 @@ def gameover(screen:pg.Surface) -> None:
 
 
 def init_bb_imgs() -> tuple[list[pg.Surface],list[int]]:
+    """
+    引数:なし
+    戻り値:タプル(爆弾の大きさ,爆弾の加速度)
+    時間とともに爆弾が拡大，加速する
+    """
     bb_imgs = []  # 爆弾Surfaceのリスト
-    bb_accs = []  # 加速度のリスト
+    bb_accs = [a for a in range(1,11)]  # 加速度のリスト
 
     for r in range(1,11):  # 10段階大きさを変える
         bb_img = pg.Surface((20*r,20*r))
@@ -54,7 +64,6 @@ def init_bb_imgs() -> tuple[list[pg.Surface],list[int]]:
         bb_img.set_colorkey((0,0,0))
         bb_imgs.append(bb_img)
 
-    bb_accs = [a for a in range(1,11)]
     return bb_imgs,bb_accs
 
 
